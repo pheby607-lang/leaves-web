@@ -81,6 +81,12 @@ input:focus,select:focus{outline:none}
 .err{color:var(--red);font-size:13px;margin:8px 16px 0}
 .ok{color:var(--green);font-size:13px;margin:8px 16px 0}
 .hide{display:none}
+.sw2{position:relative;display:inline-block;width:51px;height:31px;flex-shrink:0}
+.sw2 input{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;margin:0;z-index:2;cursor:pointer;-webkit-appearance:none;appearance:none}
+.sw2 i{position:absolute;inset:0;border-radius:16px;background:rgba(120,120,128,.32);transition:background .25s}
+.sw2 i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.2,.9,.25,1)}
+.sw2 input:checked+i{background:var(--green)}
+.sw2 input:checked+i::after{transform:translateX(20px)}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:30;max-width:576px;margin:0 auto;display:flex;align-items:center;gap:8px;background:var(--card2);color:var(--tx);border-radius:14px;padding:10px 10px 10px 16px;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.3);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.25,1)}
 #toast.show{opacity:1;transform:none;pointer-events:auto}
 #toast span{flex:1}
@@ -103,16 +109,17 @@ var app=document.getElementById('app'),sheet=document.getElementById('sheet'),pa
 var data={settings:null,leaves:[],lastBackup:null,theme:'dark'},tab='bal',err='',okmsg='',anim=true,DAY=864e5;
 function tick(){try{var l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0';l.innerHTML='<input type="checkbox" switch>';document.body.appendChild(l);l.click();setTimeout(function(){l.remove()},80)}catch(e){}}
 function notify(title,body){try{
+ if(data.notifyOn===false)return;
  if(!('Notification' in window)||Notification.permission!=='granted')return;
  if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:'icon-192.png',tag:'leaves-'+Date.now()})}).catch(function(){try{new Notification(title,{body:body})}catch(e){}})}
  else new Notification(title,{body:body})}catch(e){}}
 function notifState(){return ('Notification' in window)?Notification.permission:'unsupported'}
 function notifHtml(){var s=notifState(),h='<div class="grp">';
  if(s==='unsupported')h+='<div class="r"><span>Not available here</span><span class="v">Open from Home Screen</span></div>';
- else if(s==='granted')h+='<div class="r"><span>Notifications</span><span class="v green">On</span></div><div class="r act" id="nt"><span>Send a test notification</span><span class="v">›</span></div>';
+ else if(s==='granted'){var on=data.notifyOn!==false;h+='<div class="r"><span>Notifications</span><label class="sw2"><input type="checkbox" id="nsw"'+(on?' checked':'')+'><i></i></label></div>'+(on?'<div class="r act" id="nt"><span>Send a test notification</span><span class="v">›</span></div>':'')}
  else if(s==='denied')h+='<div class="r"><span>Notifications</span><span class="v red">Blocked</span></div>';
  else h+='<div class="r act" id="nn"><span>Turn On Notifications</span><span class="v">›</span></div>';
- return h+'</div><div class="ft">'+(s==='denied'?'Allow them in iPhone Settings › Notifications › Leaves.':'You get a notification when a leave is added or deleted, and when a new leave is credited. Works only for the app added to your Home Screen (iOS 16.4 or later).')+'</div>'}
+ return h+'</div><div class="ft">'+(s==='denied'?'Allow them in iPhone Settings › Notifications › Leaves.':'You get a notification when a leave is added or deleted, and when a new leave is credited. Works only for the app added to your Home Screen (iOS 16.4 or later). Use the switch to turn them off or on.')+'</div>'}
 function checkCredit(){if(!data.settings)return;var c=calc();
  if(data.lastEarned==null){data.lastEarned=c.earned;persist(true);return}
  if(c.earned>data.lastEarned){var n=c.earned-data.lastEarned;data.lastEarned=c.earned;persist(true);notify('New leave credited','+'+n+' leave'+(n>1?'s':'')+' added. Balance: '+num(c.bal));toast('+'+n+' leave credited')}
@@ -143,7 +150,7 @@ async function load(){
  var s=null;
  try{s=await idbGet('data')}catch(e){}
  if(!s){try{s=localStorage.getItem('leaves-data')}catch(e){}}
- if(s){try{var d=JSON.parse(s);if(d&&Array.isArray(d.leaves)){data={settings:d.settings||null,leaves:d.leaves,lastBackup:d.lastBackup||null,theme:d.theme||'dark',changedAt:d.changedAt||0,lastEarned:d.lastEarned}}}catch(e){}}
+ if(s){try{var d=JSON.parse(s);if(d&&Array.isArray(d.leaves)){data={settings:d.settings||null,leaves:d.leaves,lastBackup:d.lastBackup||null,theme:d.theme||'dark',changedAt:d.changedAt||0,lastEarned:d.lastEarned,notifyOn:d.notifyOn}}}catch(e){}}
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 }
 /* ---------- maths ---------- */
@@ -198,6 +205,7 @@ function bind(){
  q('#add,#add2',function(b){b.onclick=function(){tick();openSheet()}});
  q('[data-th]',function(b){b.onclick=function(){tick();data.theme=b.dataset.th;persist(true);applyTheme();render()}});
  var nn=document.getElementById('nn'),nt=document.getElementById('nt');
+ var nsw=document.getElementById('nsw');if(nsw)nsw.onchange=function(){data.notifyOn=nsw.checked;persist(true);tick();render()};
  if(nn)nn.onclick=function(){Notification.requestPermission().then(function(){render()})};
  if(nt)nt.onclick=function(){notify('Leaves','Notifications are working.')};
  var op=document.getElementById('op'),sd=document.getElementById('sd');
