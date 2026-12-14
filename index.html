@@ -9,14 +9,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leaves">
 <meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="icon" href="data:image/png;base64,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">
 <style>
 :root{--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--sheet:#1c1c1e;--tx:#fff;--mut:#98989f;--sep:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--blue:#0a84ff;--green:#30d158;--red:#ff453a;--bar:rgba(29,29,31,.82);--topbar:rgba(28,28,30,.88);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 :root[data-theme="light"]{--bg:#f2f2f7;--card:#fff;--card2:#fff;--sheet:#f2f2f7;--tx:#000;--mut:#8a8a8e;--sep:rgba(60,60,67,.18);--fill:rgba(118,118,128,.12);--blue:#007aff;--green:#34c759;--red:#ff3b30;--bar:rgba(249,249,249,.85);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{height:100%;-webkit-text-size-adjust:100%;overflow-x:hidden;background:var(--bg)}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior-y:none;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior-y:none;overflow-x:clip;min-height:100dvh}
 input{-webkit-user-select:text;user-select:text}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--topbar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);z-index:10}
 main{max-width:600px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom,0px))}
@@ -56,7 +57,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:.37px;margin:2px 0 14px}
 .btn:active{transform:scale(.98);opacity:.85}.tab:active,.plus:active{opacity:.55}
 #rg{transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
 .btn,.plus{transition:transform .15s,opacity .15s}
-.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:6px 0 env(safe-area-inset-bottom,0px);z-index:20}
+.tabbar{transform:translate3d(0,0,0);position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:6px 0 env(safe-area-inset-bottom,0px);z-index:20}
 .tab{flex:1;background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:10px;padding:4px 0;cursor:pointer}
 .tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{color:var(--blue)}
@@ -92,6 +93,7 @@ input:focus,select:focus{outline:none}
 </head>
 <body>
 <main id="app"><h1>Leaves</h1><div class="empty">Loading…</div></main>
+<nav class="tabbar hide" id="tabs"></nav>
 <div id="toast"></div>
 <div id="sheet"><div class="panel" id="panel"></div></div>
 <input type="file" id="rf" accept="application/json,.json" class="hide">
@@ -100,6 +102,21 @@ input:focus,select:focus{outline:none}
 var app=document.getElementById('app'),sheet=document.getElementById('sheet'),panel=document.getElementById('panel'),rf=document.getElementById('rf');
 var data={settings:null,leaves:[],lastBackup:null,theme:'dark'},tab='bal',err='',okmsg='',anim=true,DAY=864e5;
 function tick(){try{var l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0';l.innerHTML='<input type="checkbox" switch>';document.body.appendChild(l);l.click();setTimeout(function(){l.remove()},80)}catch(e){}}
+function notify(title,body){try{
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:'icon-192.png',tag:'leaves-'+Date.now()})}).catch(function(){try{new Notification(title,{body:body})}catch(e){}})}
+ else new Notification(title,{body:body})}catch(e){}}
+function notifState(){return ('Notification' in window)?Notification.permission:'unsupported'}
+function notifHtml(){var s=notifState(),h='<div class="grp">';
+ if(s==='unsupported')h+='<div class="r"><span>Not available here</span><span class="v">Open from Home Screen</span></div>';
+ else if(s==='granted')h+='<div class="r"><span>Notifications</span><span class="v green">On</span></div><div class="r act" id="nt"><span>Send a test notification</span><span class="v">›</span></div>';
+ else if(s==='denied')h+='<div class="r"><span>Notifications</span><span class="v red">Blocked</span></div>';
+ else h+='<div class="r act" id="nn"><span>Turn On Notifications</span><span class="v">›</span></div>';
+ return h+'</div><div class="ft">'+(s==='denied'?'Allow them in iPhone Settings › Notifications › Leaves.':'You get a notification when a leave is added or deleted, and when a new leave is credited. Works only for the app added to your Home Screen (iOS 16.4 or later).')+'</div>'}
+function checkCredit(){if(!data.settings)return;var c=calc();
+ if(data.lastEarned==null){data.lastEarned=c.earned;persist(true);return}
+ if(c.earned>data.lastEarned){var n=c.earned-data.lastEarned;data.lastEarned=c.earned;persist(true);notify('New leave credited','+'+n+' leave'+(n>1?'s':'')+' added. Balance: '+num(c.bal));toast('+'+n+' leave credited')}
+ else if(c.earned<data.lastEarned){data.lastEarned=c.earned;persist(true)}}
 var tt=null;
 function hideToast(){clearTimeout(tt);document.getElementById('toast').classList.remove('show')}
 function toast(msg){var el=document.getElementById('toast');el.innerHTML='<span>'+msg+'</span><button id="tsv">Save to Files</button><button id="tx" aria-label="Dismiss">✕</button>';el.classList.add('show');clearTimeout(tt);tt=setTimeout(hideToast,6000);document.getElementById('tsv').onclick=function(){hideToast();backup()};document.getElementById('tx').onclick=hideToast}
@@ -126,7 +143,7 @@ async function load(){
  var s=null;
  try{s=await idbGet('data')}catch(e){}
  if(!s){try{s=localStorage.getItem('leaves-data')}catch(e){}}
- if(s){try{var d=JSON.parse(s);if(d&&Array.isArray(d.leaves)){data={settings:d.settings||null,leaves:d.leaves,lastBackup:d.lastBackup||null,theme:d.theme||'dark',changedAt:d.changedAt||0}}}catch(e){}}
+ if(s){try{var d=JSON.parse(s);if(d&&Array.isArray(d.leaves)){data={settings:d.settings||null,leaves:d.leaves,lastBackup:d.lastBackup||null,theme:d.theme||'dark',changedAt:d.changedAt||0,lastEarned:d.lastEarned}}}catch(e){}}
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 }
 /* ---------- maths ---------- */
@@ -140,7 +157,17 @@ function row(l,swipe){var s=l.from===l.to?fmt(l.from):sh(l.from)+' – '+fmt(l.t
  return '<div class="sw" data-id="'+esc(l.id)+'"><div class="swbtn" data-del="'+esc(l.id)+'">Delete</div><div class="swfg r">'+inner+'</div></div>'}
 var I={bal:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',his:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',set:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>'};
 function unsaved(){return data.settings&&(data.leaves.length||data.lastBackup)&&(data.changedAt||0)>(data.lastBackup||0)}
-function tabbar(){return '<div class="tabbar">'+[['bal','Balance'],['his','History'],['set','Settings']].map(function(x){return '<button class="tab'+(tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+I[x[0]]+x[1]+'</button>'}).join('')+'</div>'}
+function tabbar(){
+ var el=document.getElementById('tabs');if(!el)return '';
+ if(!data.settings){el.className='tabbar hide';return ''}
+ el.className='tabbar';
+ if(!el.firstChild)el.innerHTML=[['bal','Balance'],['his','History'],['set','Settings']].map(function(x){return '<button class="tab" data-tab="'+x[0]+'">'+I[x[0]]+x[1]+'</button>'}).join('');
+ Array.prototype.forEach.call(el.querySelectorAll('.tab'),function(b){
+  b.classList.toggle('on',b.dataset.tab===tab);
+  b.onclick=function(){if(tab===b.dataset.tab)return;tick();tab=b.dataset.tab;err='';okmsg='';anim=true;render();window.scrollTo(0,0)};
+ });
+ return '';
+}
 function render(){
  var s=data.settings;
  if(!s){app.innerHTML='<div class="top"></div><h1>Welcome</h1><div class="grp"><div class="r"><span>Leaves right now</span><input id="op" type="number" step="0.5" value="0" inputmode="decimal"></div><div class="r"><span>Credits count from</span><input id="sd" type="date" value="'+iso(new Date())+'"></div></div><div class="ft">One leave is added automatically every 20 days from this date. Use your last credit date if you know it.</div><button class="btn" id="go">Start Tracking</button><div class="ft" style="text-align:center;margin-top:14px">Or <a href="#" id="rs0" style="color:var(--blue);text-decoration:none">restore from a backup</a></div>'+(err?'<div class="err">'+esc(err)+'</div>':'');
@@ -159,7 +186,7 @@ function render(){
   else h+='<div class="grp" id="lst">'+sorted.map(function(l){return row(l,true)}).join('')+'</div><div class="ft">'+sorted.length+' leave'+(sorted.length>1?'s':'')+' · swipe left on a row to delete it.</div>';
  }else{
   h+='<div class="top"></div><h1>Settings</h1><div class="grp"><div class="r"><span>Opening balance</span><input id="op" type="number" step="0.5" inputmode="decimal" value="'+esc(s.opening)+'"></div><div class="r"><span>Credits count from</span><input id="sd" type="date" value="'+esc(s.startDate)+'"></div></div><div class="ft">Balance = opening + one leave per 20 days since the start date − leaves taken. Changes save automatically.</div>'+
-  '<div class="hd">Appearance</div><div class="grp"><div class="r" style="padding:8px 10px"><div class="seg" id="th">'+[['auto','Auto'],['light','Light'],['dark','Dark']].map(function(x){return '<button data-th="'+x[0]+'" class="'+((data.theme||'dark')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div></div></div><div class="ft">In Light mode the status bar area stays dark so the clock stays readable.</div><div class="hd">Backup</div><div class="grp"><div class="r act" id="bk"><span>Save to Files (iCloud Drive)</span><span class="v">›</span></div><div class="r act" id="rs"><span>Restore from Files</span><span class="v">›</span></div></div><div class="ft">Your data lives on this iPhone. iPhone web apps cannot write to Files on their own, so tap Save to Files after changes: pick iCloud Drive, keep the name leaves-data.json and tap Replace. '+(data.lastBackup?'Last backup: '+esc(new Date(data.lastBackup).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'.':'No backup yet.')+'</div>'+(okmsg?'<div class="ok">'+esc(okmsg)+'</div>':'');
+  '<div class="hd">Appearance</div><div class="grp"><div class="r" style="padding:8px 10px"><div class="seg" id="th">'+[['auto','Auto'],['light','Light'],['dark','Dark']].map(function(x){return '<button data-th="'+x[0]+'" class="'+((data.theme||'dark')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div></div></div><div class="ft">In Light mode the status bar area stays dark so the clock stays readable.</div><div class="hd">Notifications</div>'+notifHtml()+'<div class="hd">Backup</div><div class="grp"><div class="r act" id="bk"><span>Save to Files (iCloud Drive)</span><span class="v">›</span></div><div class="r act" id="rs"><span>Restore from Files</span><span class="v">›</span></div></div><div class="ft">Your data lives on this iPhone. iPhone web apps cannot write to Files on their own, so tap Save to Files after changes: pick iCloud Drive, keep the name leaves-data.json and tap Replace. '+(data.lastBackup?'Last backup: '+esc(new Date(data.lastBackup).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'.':'No backup yet.')+'</div>'+(okmsg?'<div class="ok">'+esc(okmsg)+'</div>':'');
  }
  if(err)h+='<div class="err">'+esc(err)+'</div>';
  app.innerHTML='<div class="'+(anim?'pg':'')+'">'+h+'</div>'+tabbar();anim=false;bind();
@@ -170,7 +197,9 @@ function bind(){
  q('[data-tab]',function(b){b.onclick=function(){if(tab===b.dataset.tab)return;tick();tab=b.dataset.tab;err='';okmsg='';anim=true;render();window.scrollTo(0,0)}});
  q('#add,#add2',function(b){b.onclick=function(){tick();openSheet()}});
  q('[data-th]',function(b){b.onclick=function(){tick();data.theme=b.dataset.th;persist(true);applyTheme();render()}});
- var svb=document.getElementById('sv');if(svb)svb.onclick=backup;
+ var nn=document.getElementById('nn'),nt=document.getElementById('nt');
+ if(nn)nn.onclick=function(){Notification.requestPermission().then(function(){render()})};
+ if(nt)nt.onclick=function(){notify('Leaves','Notifications are working.')};
  var op=document.getElementById('op'),sd=document.getElementById('sd');
  if(tab==='set'&&op){var sv=function(){data.settings={opening:+op.value||0,startDate:sd.value||data.settings.startDate};persist()};op.onchange=sv;sd.onchange=sv;
   document.getElementById('bk').onclick=backup;document.getElementById('rs').onclick=function(){rf.click()}}
@@ -179,7 +208,7 @@ function bind(){
 function removeLeave(sw,id){
  tick();var h=sw.offsetHeight;sw.style.height=h+'px';sw.style.transition='height .28s ease,opacity .28s ease';
  requestAnimationFrame(function(){sw.style.height='0px';sw.style.opacity='0'});
- setTimeout(function(){data.leaves=data.leaves.filter(function(l){return l.id!==id});persist();render();toast('Leave deleted')},290)}
+ setTimeout(function(){data.leaves=data.leaves.filter(function(l){return l.id!==id});persist();render();toast('Leave deleted');notify('Leave deleted','Balance: '+num(calc().bal))},290)}
 function swipe(list){
  var cur=null,sx=0,sy=0,base=0,axis=null,lastT=0,W=96;
  function closeAll(except){Array.prototype.forEach.call(list.querySelectorAll('.swfg'),function(f){if(f!==except&&f.dataset.o==='1'){f.dataset.o='0';f.style.transform=''}})}
@@ -231,7 +260,7 @@ function openSheet(){
  document.getElementById('ok').onclick=function(){var er=document.getElementById('er');
   if(!f.value||!to.value||to.value<f.value){er.textContent='Check the dates.';er.classList.remove('hide');return}
   data.leaves.push({id:uid(),from:f.value,to:to.value,days:days,type:type,note:document.getElementById('nt').value.trim(),createdAt:Date.now()});
-  tick();persist();close();render();toast('Leave added')};
+  tick();persist();close();render();toast('Leave added');var c2=calc();notify('Leave added',num(days)+' day'+(days==1?'':'s')+' · '+type+'. Balance: '+num(c2.bal))};
  var y0=0,dy=0,drag=false,hd=[document.getElementById('gb'),document.getElementById('nv')];
  hd.forEach(function(el){el.addEventListener('touchstart',function(e){if(e.target.closest('button'))return;drag=true;y0=e.touches[0].clientY;dy=0;panel.style.transition='none'},{passive:true})});
  panel.addEventListener('touchmove',function(e){if(!drag)return;dy=Math.max(0,e.touches[0].clientY-y0);panel.style.transform='translateY('+dy+'px)'},{passive:true});
@@ -239,7 +268,7 @@ function openSheet(){
 }
 function close(){sheet.classList.remove('show');panel.style.transform=''}
 sheet.onclick=function(e){if(e.target===sheet)close()};
-function go(){applyTheme();render()}
+function go(){applyTheme();render();checkCredit();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}
 load().then(go,go);
 })();
 </script>
